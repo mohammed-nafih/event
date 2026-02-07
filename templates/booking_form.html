@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book {{ package.name }}</title>
+</head>
+<body>
+<h1>Booking Form - {{ package.name }}</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit Booking</button>
+</form>
+<a href="{% url 'packages_details' package.id %}">Back</a>
+</body>
+</html>

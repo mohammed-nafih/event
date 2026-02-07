@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home | Event Management</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<h1>Welcome to Event Management</h1>
+<a href="{% url 'packages_list' %}">See All Packages</a>
+
+<section>
+    <h2>Featured Packages</h2>
+    <div class="packages">
+        {% for package in packages %}
+        <div class="package-box">
+            <h3>{{ package.name }}</h3>
+            <p>{{ package.description|truncatechars:50 }}</p>
+            <p>Price: ₹{{ package.price }}</p>
+            <a href="{% url 'packages_details' package.id %}"><button>View Details</button></a>
+        </div>
+        {% empty %}
+        <p>No packages available</p>
+        {% endfor %}
+    </div>
+</section>
+<a href="{% url 'contact' %}">Contact Us</a>
+</body>
+</html>

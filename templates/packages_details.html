@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ package.name }}</title>
+</head>
+<body>
+<h1>{{ package.name }}</h1>
+<p>{{ package.description }}</p>
+<p>Price: ₹{{ package.price }}</p>
+<p>Duration: {{ package.duration }}</p>
+<a href="{% url 'booking' package.id %}"><button>Book Now</button></a>
+<a href="{% url 'packages_list' %}">Back to Packages</a>
+</body>
+</html>
+
