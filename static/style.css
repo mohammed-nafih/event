@@ -1,33 +1,165 @@
+/* =========================
+   Global Styles
+========================= */
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff8f0, #f2f0ff);
+    color: #333;
     margin: 0;
-    background: #f4f4f4;
+    padding: 0;
 }
 
-h1, h2 {
+a {
+    text-decoration: none;
+}
+
+/* =========================
+   Container
+========================= */
+.container {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+/* =========================
+   Headings
+========================= */
+h1 {
     text-align: center;
+    color: #8e44ad; /* Purple */
+    font-size: 2.5rem;
+    margin-bottom: 40px;
 }
 
+h2 {
+    font-size: 2rem;
+    color: #e67e22; /* Orange */
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   Buttons
+========================= */
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    background: linear-gradient(45deg, #e67e22, #8e44ad);
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: 500;
+    margin: 10px 5px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: linear-gradient(45deg, #8e44ad, #e67e22);
+    transform: scale(1.05);
+}
+
+/* =========================
+   Packages Grid
+========================= */
 .packages {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
 }
 
+/* =========================
+   Package Card
+========================= */
 .package-box {
-    background: white;
-    padding: 20px;
-    margin: 10px;
-    width: 250px;
-    border-radius: 8px;
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
     text-align: center;
 }
 
-button {
-    background: #007bff;
-    color: white;
-    border: none;
-    padding: 10px;
-    cursor: pointer;
-    margin-top: 10px;
+.package-box:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.package-box h3 {
+    color: #8e44ad;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.package-box p {
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+/* =========================
+   Package Images
+========================= */
+.package-img, .package-img-detail {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.package-img-detail {
+    max-height: 350px;
+}
+
+/* =========================
+   Messages & Empty States
+========================= */
+.no-packages {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #555;
+}
+
+/* =========================
+   Home Page Specific
+========================= */
+.home-container {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.featured-packages {
+    margin-top: 50px;
+}
+
+/* =========================
+   Package Detail Page
+========================= */
+.package-detail-container {
+    max-width: 750px;
+    margin: 60px auto;
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+.button-group {
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* =========================
+   Responsive Design
+========================= */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+    h2 {
+        font-size: 1.5rem;
+    }
+    .package-img, .package-img-detail {
+        height: 180px;
+    }
 }

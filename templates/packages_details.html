@@ -1,15 +1,27 @@
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>{{ package.name }}</title>
+    <meta charset="UTF-8">
+    <title>{{ package.name }} | Event Management</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
-<h1>{{ package.name }}</h1>
-<p>{{ package.description }}</p>
-<p>Price: ₹{{ package.price }}</p>
-<p>Duration: {{ package.duration }}</p>
-<a href="{% url 'booking' package.id %}"><button>Book Now</button></a>
-<a href="{% url 'packages_list' %}">Back to Packages</a>
+    <div class="container package-detail-container">
+        <h1>{{ package.name }}</h1>
+
+        {% if package.image %}
+        <img src="{{ package.image.url }}" alt="{{ package.name }}" class="package-img-detail">
+        {% endif %}
+
+        <p>{{ package.description }}</p>
+        <p><strong>Price:</strong> ₹{{ package.price }}</p>
+        <p><strong>Duration:</strong> {{ package.duration }}</p>
+
+        <div class="button-group">
+            <a href="{% url 'booking_form' package.id %}" class="btn">Book Now</a>
+            <a href="{% url 'packages_list' %}" class="btn">Back to Packages</a>
+        </div>
+    </div>
 </body>
 </html>
-

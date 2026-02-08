@@ -1,10 +1,63 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Message Sent</title>
+    <title>Booking Confirmed</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #ffffff);
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Centered container */
+        .container {
+            max-width: 500px;
+            margin: 80px auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #28a745; /* green for success */
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        a {
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(45deg, #0d6efd, #6610f2);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            background: linear-gradient(45deg, #6610f2, #0d6efd);
+            transform: scale(1.05);
+        }
+    </style>
 </head>
 <body>
-<h2>Thank you! Your message has been sent.</h2>
-<a href="{% url 'home' %}">Back to Home</a>
+    <div class="container">
+        <h1>Booking Confirmed ✅</h1>
+        <p>Thank you {{ booking.full_name }}.</p>
+        <p>Your booking is now confirmed.We will contact with in 2 days</p>
+
+        <a href="{% url 'home' %}">Go Home</a>
+    </div>
 </body>
 </html>

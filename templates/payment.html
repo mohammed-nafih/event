@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8, #ffffff);
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Centered container */
+        .container {
+            max-width: 500px;
+            margin: 80px auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #0d6efd;
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin: 12px 0;
+        }
+
+        /* Payment button */
+        button {
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #0d6efd, #6610f2);
+            color: #fff;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, #6610f2, #0d6efd);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Payment 💳</h1>
+
+        <p><strong>Package:</strong> {{ booking.package.name }}</p>
+        <p><strong>Name:</strong> {{ booking.full_name }}</p>
+        <p><strong>Date:</strong> {{ booking.event_date }}</p>
+        <p><strong>Time:</strong> {{ booking.event_time }}</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">Pay Now</button>
+        </form>
+    </div>
+</body>
+</html>

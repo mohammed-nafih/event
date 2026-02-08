@@ -2,12 +2,13 @@ from django.db import models
 
 # Create your models here.
 # Event Package
+# models.py
 class EventPackage(models.Model):
     name = models.CharField(max_length=100)
     description = models.TextField()
-    price = models.DecimalField(max_digits=10, decimal_places=2)
-    duration = models.CharField(max_length=50, blank=True)  # e.g., "4 hours"
-    image = models.ImageField(upload_to='packages/', blank=True, null=True)
+    price = models.DecimalField(max_digits=8, decimal_places=2)
+    duration = models.CharField(max_length=50)
+    image = models.ImageField(upload_to='packages/', blank=True, null=True)  # <-- important
 
     def __str__(self):
         return self.name
@@ -21,10 +22,11 @@ class Booking(models.Model):
     event_date = models.DateField()
     event_time = models.TimeField()
     created_at = models.DateTimeField(auto_now_add=True)
-    status = models.CharField(max_length=20, default='Pending')  # Pending / Confirmed
+    status = models.CharField(max_length=20, default='Pending')
 
-    def __str__(self):
-        return f"{self.full_name} - {self.package.name}"
+    class Meta:
+        unique_together = ('package', 'event_date', 'event_time')
+
 
 # Contact Message
 class ContactMessage(models.Model):

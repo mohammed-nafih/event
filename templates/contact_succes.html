@@ -1,11 +1,62 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Booking Successful</title>
+    <title>Contact Successful</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9, #ffffff);
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Centered container */
+        .container {
+            max-width: 500px;
+            margin: 80px auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #28a745; /* green for success */
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        a {
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(45deg, #0d6efd, #6610f2);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            background: linear-gradient(45deg, #6610f2, #0d6efd);
+            transform: scale(1.05);
+        }
+    </style>
 </head>
 <body>
-<h2>Your booking for "{{ package.name }}" has been received!</h2>
-<p>We will contact you soon.</p>
-<a href="{% url 'home' %}">Back to Home</a>
+    <div class="container">
+        <h1>Thanks for contacting us 📩</h1>
+        <p>We’ll get back to you soon.</p>
+
+        <a href="{% url 'home' %}">Back to Home</a>
+    </div>
 </body>
 </html>
